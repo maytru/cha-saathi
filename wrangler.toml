@@ -1,0 +1,19 @@
+name = "cha-saathi"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Serves the PWA (public/index.html) and the API from one free Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cha-saathi-db"
+# Paste the id printed by:  npx wrangler d1 create cha-saathi-db
+# (any placeholder works for local `wrangler dev`)
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Runs sweep() every 5 minutes. This is what creates the hourly emergency alerts (and the existing watchdog jobs).
+[triggers]
+crons = ["*/5 * * * *"]
